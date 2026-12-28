@@ -1,5 +1,5 @@
-"use client";
-import { motion } from "framer-motion";
+﻿"use client";
+import { useState } from "react";
 import {
   FaHtml5,
   FaCss3Alt,
@@ -32,36 +32,46 @@ const skills = [
   { name: "GitHub", icon: <FaGithub className="text-slate-800" /> },
 ];
 
-export default function Skills() {
-  return (
-    <section id="skills" className="section-block bg-white">
-      <div className="container-main">
-        <header className="section-head text-center items-center mx-auto">
-          <p className="section-label">Expertise</p>
-          <h2 className="section-title">Skills & Technologies</h2>
-          <p className="section-desc mx-auto">
-            Tools I use to build modern, scalable, and high-performance web
-            applications.
-          </p>
-        </header>
+const categories = {
+  All: skills.map(({ name }) => name),
+  Frontend: ["React", "Next.js", "JavaScript", "Redux", "HTML", "CSS", "Tailwind CSS", "Bootstrap"],
+  Backend: ["Node.js", "Express.js", "MongoDB"],
+  Tools: ["GitHub"],
+};
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5 md:gap-6 lg:gap-8">
-          {skills.map((skill, i) => (
-            <motion.div
-              key={skill.name}
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.04, duration: 0.4 }}
-              className="card-surface flex flex-col items-center gap-5 p-8 md:p-10 hover:shadow-[var(--shadow-lg)] hover:border-indigo-100 transition-all duration-300"
-            >
-              <div className="text-5xl">{skill.icon}</div>
-              <span className="text-[15px] font-semibold text-slate-700">
-                {skill.name}
-              </span>
-            </motion.div>
-          ))}
+const uses = {
+  HTML: "Semantic markup", CSS: "Responsive layouts", JavaScript: "App logic",
+  React: "Component design", "Next.js": "Server rendering", "Tailwind CSS": "Utility styling",
+  MongoDB: "Document storage", "Express.js": "REST APIs", "Node.js": "Backend services",
+  Redux: "State management", Bootstrap: "UI components", GitHub: "Version control",
+};
+
+export default function Skills({ standalone = false }) {
+  const [active, setActive] = useState("All");
+  const Title = standalone ? "h1" : "h2";
+  return (
+    <section id="skills" className="block-section">
+      <div className="wrap">
+        <div className="skill-head">
+          <div>
+            <p className="label">Expertise</p>
+            <Title>My tech <em>stack.</em></Title>
+          </div>
+          <div role="group" aria-label="Filter technologies" className="filters">
+            {Object.keys(categories).map(category => (
+              <button key={category} aria-pressed={category === active}
+                onClick={() => setActive(category)}>{category}</button>
+            ))}
+          </div>
         </div>
+        <ul aria-live="polite" className="skills">
+          {categories[active].map(name => (
+            <li key={name}>
+              <span aria-hidden="true">{skills.find(skill => skill.name === name).icon}</span>
+              <div><b>{name}</b><p>{uses[name]}</p></div>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

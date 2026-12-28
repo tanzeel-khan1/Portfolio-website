@@ -3,9 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "node init && next dev -p 3001",
-    "build": "node init && next build",
-    "start": "node init && next start",
+    "dev": "next dev -p 3001",
+    "build": "next build",
+    "start": "next start",
     "lint": "next lint"
   },
   "dependencies": {
@@ -23,5 +23,8 @@
     "eslint": "^9",
     "eslint-config-next": "15.4.6",
     "tailwindcss": "^4"
+  },
+  "overrides": {
+    "tar": "^8.1.8"
   }
 }

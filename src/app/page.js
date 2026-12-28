@@ -6,12 +6,14 @@ import Footer from "./part/Footer";
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-[var(--bg)]">
+    <div id="top">
       <Navbar />
-      <Second />
-      <Skills />
-      <Projects />
+      <main>
+        <Second />
+        <Skills />
+        <Projects />
+      </main>
       <Footer />
-    </main>
+    </div>
   );
 }

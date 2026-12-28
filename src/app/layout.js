@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 
 export const metadata = {
   title: "Tanzeel Khan | Full Stack Developer",
-  description: "Portfolio of Tanzeel Khan — Full Stack Developer building with React, Next.js, and MERN.",
+  description: "Portfolio of Tanzeel Khan, Full Stack Developer building with React, Next.js, and MERN.",
 };
 
 export default function RootLayout({ children }) {

@@ -4,10 +4,12 @@ import Footer from "../part/Footer";
 
 export default function SkillsPage() {
   return (
-    <main className="min-h-screen bg-[var(--bg)]">
+    <div id="top">
       <Navbar />
-      <Skills />
+      <main>
+        <Skills standalone />
+      </main>
       <Footer />
-    </main>
+    </div>
   );
 }

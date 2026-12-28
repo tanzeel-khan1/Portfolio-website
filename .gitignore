@@ -1,8 +1,6 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
-
-# dependencies
-/node_modules
-/.pnp
+# Dependencies (Frontend & Backend dono folders ke liye)
+node_modules/
+.pnp
 .pnp.*
 .yarn/*
 !.yarn/patches
@@ -10,36 +8,35 @@
 !.yarn/releases
 !.yarn/versions
 
-# testing
-/coverage
-
-# next.js
-/.next/
-/out/
-
-# production
-/build
-
-# misc
-.DS_Store
+# Environment variables & Secrets
+.env
+.env.*
+!.env.example
 *.pem
+*.key
 
-# debug
+# Build & Production Outputs (Vite, Next.js & Backend)
+dist/
+dist-ssr/
+build/
+.next/
+out/
+
+# Testing & Coverage
+coverage/
+.nyc_output/
+
+# Logs & Debug
+logs/
+*.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
-
-# vercel
-.vercel
-
-# typescript
-*.tsbuildinfo
-next-env.d.ts
-branch_structure.json
-temp_auto_push.bat
-temp_interactive_push.bat
-config.bat
-.gitignore
+# Cache & Misc
+.vite/
+.eslintcache
+.vercel/
+.DS_Store
+Thumbs.db
